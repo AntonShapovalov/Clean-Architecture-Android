@@ -12,6 +12,7 @@ plugins {
 android {
     namespace = "clean.architecture.data"
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         minSdk = 31

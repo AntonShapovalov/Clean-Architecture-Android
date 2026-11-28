@@ -14,6 +14,7 @@ apply(from = rootProject.file("gradle/kover/kover.gradle"))
 android {
     namespace = "clean.architecture.omdb"
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "clean.architecture.omdb"
