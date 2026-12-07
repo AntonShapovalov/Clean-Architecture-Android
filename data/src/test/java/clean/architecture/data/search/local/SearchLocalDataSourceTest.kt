@@ -1,7 +1,7 @@
 package clean.architecture.data.search.local
 
 import clean.architecture.data.db.dao.SearchDao
-import clean.architecture.data.db.entity.SearchEntity
+import clean.architecture.data.db.entity.TestUtils
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -18,7 +18,7 @@ class SearchLocalDataSourceTest {
     fun `when getting search, given text, then call dao get by text`() = runTest {
         // Given
         val text = "test"
-        val entity = _entity.copy(searchText = text)
+        val entity = TestUtils.searchEntity.copy(searchText = text)
         coEvery { searchDao.getByText(text) } returns entity
 
         // When
@@ -32,7 +32,7 @@ class SearchLocalDataSourceTest {
     @Test
     fun `when saving search, given entity, then call dao insert`() = runTest {
         // Given
-        val entity = _entity.copy()
+        val entity = TestUtils.searchEntity.copy()
         coEvery { searchDao.insert(entity) } returns Unit
 
         // When
@@ -41,11 +41,4 @@ class SearchLocalDataSourceTest {
         // Then
         coVerify { searchDao.insert(entity) }
     }
-
-    private val _entity = SearchEntity(
-        id = 0,
-        searchText = "",
-        created = 0L,
-        updated = 0L
-    )
 }

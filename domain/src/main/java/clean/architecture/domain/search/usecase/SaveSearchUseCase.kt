@@ -42,10 +42,15 @@ class SaveSearchUseCase(
         val savedSearch = searchRepository.getSearch(text)
         val currentTime = System.currentTimeMillis()
         if (savedSearch != null) {
-            val updated = savedSearch.copy(updated = currentTime)
-            searchRepository.saveSearch(updated)
+            val lastSeen = savedSearch.copy(lastSeenAt = currentTime)
+            searchRepository.saveSearch(lastSeen)
         } else {
-            val search = Search(id = 0, text = text, created = currentTime, updated = currentTime)
+            val search = Search(
+                id = 0,
+                text = text,
+                updatedDate = currentTime,
+                lastSeenAt = currentTime
+            )
             searchRepository.saveSearch(search)
         }
     }

@@ -9,13 +9,13 @@ import androidx.room.PrimaryKey
  *
  * @param id The unique identifier for the search history item.
  * @param searchText The search query text.
- * @param created The timestamp when the search was created.
- * @param updated The timestamp when the search was last updated.
+ * @param updatedDate The date when movies were loaded/refreshed.
+ * @param lastSeenAt The exact moment when the user last searched/viewed it.
  */
 @Entity(tableName = "search_history")
 data class SearchEntity(
     @PrimaryKey(autoGenerate = true) val id: Int,
     @ColumnInfo(name = "search_text") val searchText: String,
-    @ColumnInfo(name = "created") val created: Long,
-    @ColumnInfo(name = "updated") val updated: Long
+    @ColumnInfo(name = "updated_date") val updatedDate: Long,
+    @ColumnInfo(name = "last_seen_at") val lastSeenAt: Long
 )

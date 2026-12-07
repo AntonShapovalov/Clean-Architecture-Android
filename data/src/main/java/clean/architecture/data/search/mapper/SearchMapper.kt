@@ -9,8 +9,8 @@ import clean.architecture.domain.search.model.Search
 fun SearchEntity.toDomainModel() = Search(
     id = id,
     text = searchText,
-    created = created,
-    updated = updated
+    updatedDate = updatedDate,
+    lastSeenAt = lastSeenAt
 )
 
 /**
@@ -19,6 +19,6 @@ fun SearchEntity.toDomainModel() = Search(
 fun Search.toEntity() = SearchEntity(
     id = id,
     searchText = text,
-    created = created,
-    updated = updated
+    updatedDate = updatedDate,
+    lastSeenAt = lastSeenAt
 )

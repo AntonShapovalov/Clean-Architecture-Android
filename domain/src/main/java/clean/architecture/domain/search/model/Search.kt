@@ -5,12 +5,12 @@ package clean.architecture.domain.search.model
  *
  * @param id The unique identifier of the search.
  * @param text The search query text.
- * @param created The timestamp when the search was created.
- * @param updated The timestamp when the search was last updated.
+ * @param updatedDate the date when movies were loaded/refreshed.
+ * @param lastSeenAt the exact moment when the user last searched/viewed it.
  */
 data class Search(
     val id: Int,
     val text: String,
-    val created: Long,
-    val updated: Long
+    val updatedDate: Long,
+    val lastSeenAt: Long
 )

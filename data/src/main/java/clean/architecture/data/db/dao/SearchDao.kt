@@ -17,7 +17,7 @@ interface SearchDao {
     /**
      * Retrieves all history items from the table.
      */
-    @Query("SELECT * FROM search_history ORDER BY updated DESC")
+    @Query("SELECT * FROM search_history ORDER BY last_seen_at DESC")
     fun getAll(): Flow<List<SearchEntity>>
 
     /**

@@ -4,6 +4,7 @@ import clean.architecture.domain.search.SearchRepository
 import clean.architecture.domain.search.model.SaveSearchState
 import clean.architecture.domain.search.model.Search
 import clean.architecture.domain.search.model.SearchValidationError
+import clean.architecture.domain.search.model.TestUtils
 import io.mockk.coEvery
 import io.mockk.mockk
 import io.mockk.slot
@@ -86,7 +87,7 @@ class SaveSearchUseCaseTest {
     fun `when saving search, given search exists, then update search`() = runTest {
         // Given
         val input = "star"
-        val search = _search.copy(text = input)
+        val search = TestUtils.search.copy(text = input)
         val slot = slot<Search>()
         val currentTime = System.currentTimeMillis()
 
@@ -99,8 +100,8 @@ class SaveSearchUseCaseTest {
         // Then
         assertEquals(SaveSearchState.Success, result)
         assertEquals(input, slot.captured.text)
-        assertTrue(slot.captured.updated > currentTime)
-        assertTrue(slot.captured.updated > slot.captured.created)
+        assertTrue(slot.captured.lastSeenAt > currentTime)
+        assertTrue(slot.captured.lastSeenAt > slot.captured.updatedDate)
     }
 
     @Test
@@ -119,14 +120,7 @@ class SaveSearchUseCaseTest {
         // Then
         assertEquals(SaveSearchState.Success, result)
         assertEquals(input, slot.captured.text)
-        assertEquals(slot.captured.created, slot.captured.updated)
-        assertTrue(slot.captured.created > currentTime)
+        assertEquals(slot.captured.updatedDate, slot.captured.lastSeenAt)
+        assertTrue(slot.captured.updatedDate > currentTime)
     }
-
-    private val _search = Search(
-        id = 0,
-        text = "",
-        created = 0L,
-        updated = 0L
-    )
 }

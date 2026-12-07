@@ -79,6 +79,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(testFixtures(project(":domain")))
 }
 
 // See https://github.com/google/secrets-gradle-plugin?tab=readme-ov-file#configuration-options
